@@ -1,0 +1,17 @@
+name = "sakura-blog"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+# 部署前把 database_id 换成你创建 D1 数据库后 Cloudflare 返回的 ID。
+[[d1_databases]]
+binding = "DB"
+database_name = "sakura-blog-db"
+database_id = "你的D1数据库ID"
+
+# 媒体文件（图片/视频/音频）存 Workers KV，元数据存 D1 的 media 表。
+[[kv_namespaces]]
+binding = "MEDIA"
+id = "你的KV命名空间ID"
+
+[vars]
+SESSION_DAYS = "7"

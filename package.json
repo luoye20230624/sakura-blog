@@ -1,0 +1,15 @@
+{
+  "name": "sakura-blog-cloudflare",
+  "private": true,
+  "scripts": {
+    "check": "node --check src/index.js",
+    "db:create": "npx wrangler d1 create sakura-blog-db",
+    "db:init:local": "npx wrangler d1 execute sakura-blog-db --local --file=./schema.sql",
+    "db:init:remote": "npx wrangler d1 execute sakura-blog-db --remote --file=./schema.sql",
+    "deploy": "npx wrangler deploy",
+    "dev": "npx wrangler dev",
+    "db:migrate:remote": "npx wrangler d1 execute sakura-blog-db --remote --file=./migration-v2.sql"
+  },
+  "type": "module",
+  "version": "2.0.0"
+}
